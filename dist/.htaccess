@@ -1,0 +1,37 @@
+# Calendario de Adviento · desarrollado por analize
+DirectoryIndex index.html
+
+# Archivos internos que nadie debe descargar
+<FilesMatch "\.(md|json|log|tmp|ini|lock|bak|sql|sh|py)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Cabeceras de seguridad (el hosting ya agrega la CSP y bloquea que el sitio se abra dentro de otro)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Siempre por HTTPS: las claves y sesiones nunca viajan sin cifrar
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # Enlace de cada calendario: /amor/para/nombre
+  RewriteRule ^para/([A-Za-z0-9-]{1,40})/?$ calendario.php?c=$1 [L,QSA]
+  # Atajos: /amor/admin, /amor/cuenta
+  RewriteRule ^admin/?$ admin.html [R=302,L]
+  RewriteRule ^cuenta/?$ cuenta.html [R=302,L]
+  # El manual de marca es privado: siempre pasa por marca.php, que pide la sesión del panel
+  RewriteRule ^marca(/|\.html)?$ marca.php [R=302,L]
+</IfModule>

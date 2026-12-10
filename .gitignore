@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────
+#  Nada de claves, datos de clientes ni material de terceros
+# ─────────────────────────────────────────────────────────────
+
+# Claves y datos reales del sitio (se crean desde los *.example.php)
+dist/lib/config.php
+dist/lib/db.php
+
+# Datos y fotos de clientes (solo quedan los archivos que bloquean el acceso)
+dist/data/*
+!dist/data/.htaccess
+!dist/data/index.html
+dist/uploads/*
+!dist/uploads/.htaccess
+!dist/uploads/index.html
+
+# Archivos sueltos de la carpeta de trabajo
+*.txt
+!**/OFL.txt
+*.mp3
+*.wav
+/*.png
+/*.jpg
+
+# Manual de marca: en el sitio es privado (solo con la sesión del panel)
+dist/lib/marca.html
+
+# Material de difusión: no es parte del sitio y no se publica
+publicaciones-instagram/
+video-reel/
+
+# Generado y cachés
+node_modules/
+__pycache__/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración local de herramientas
+.claude/

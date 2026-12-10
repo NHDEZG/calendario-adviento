@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Administración · Calendario de Adviento</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="author" content="analize">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238E0F43'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M30 30C24 18 10 12 6 19c-4 7 2 16 12 16 5 0 9-2 12-5zM34 30c6-12 20-18 24-11 4 7-2 16-12 16-5 0-9-2-12-5zM29 33 21 56l6-2.5 3.5 5.5L33 34zM35 33l8 23-6-2.5-3.5 5.5L31 34z'/%3E%3C/g%3E%3Crect x='26.5' y='25' width='11' height='12' rx='4.5' fill='%23FF2E88'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/brand.css?v=202612092326">
+  <link rel="stylesheet" href="css/doors.css?v=202612092326">
+  <link rel="stylesheet" href="css/panel.css?v=202612092326">
+</head>
+<body>
+
+  <!-- ============ ACCESO ============ -->
+  <section class="login" id="login" hidden>
+    <div class="card login__card">
+      <svg class="login__bow" viewBox="0 0 200 140" aria-hidden="true">
+        <path class="mark__loop" d="M98 62C80 30 40 6 22 22 6 36 18 70 48 76c20 4 38-2 50-14z"/>
+        <path class="mark__loop" d="M102 62c18-32 58-56 76-40 16 14 4 48-26 54-20 4-38-2-50-14z"/>
+        <path class="mark__loop" d="M92 70 60 132l14-6 8 14 18-62zM108 70l32 62-14-6-8 14-18-62z"/>
+        <rect class="mark__knot" x="83" y="50" width="34" height="30" rx="12"/>
+      </svg>
+      <p class="t-label eyebrow">Calendario de Adviento</p>
+      <h1 class="t-title login__title">Panel de administración</h1>
+      <p class="muted login__text" id="loginText">Ingresa con tu RUT o tu correo, y tu clave.</p>
+      <form class="form" id="loginForm" novalidate>
+        <label class="field">
+          <span class="field__label">RUT o correo</span>
+          <input class="input" id="user" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="12.345.678-9 o tu correo" maxlength="120">
+        </label>
+        <label class="field">
+          <span class="field__label">Clave</span>
+          <input class="input" id="pass" type="password" autocomplete="current-password" placeholder="Tu clave" maxlength="200">
+        </label>
+        <p class="msg" id="loginMsg" role="alert"></p>
+        <button class="btn btn--primary btn--lg btn--block" id="loginBtn" type="submit">Ingresar</button>
+      </form>
+    </div>
+    <footer class="foot" style="margin-top:28px">
+      <p class="sig">Desarrollado por <span class="analize">analize</span></p>
+    </footer>
+  </section>
+
+  <!-- ============ CLAVE NUEVA (obligatoria después de la clave temporal) ============ -->
+  <section class="login" id="change" hidden>
+    <div class="card login__card">
+      <span class="login__lock" data-icon="lock" aria-hidden="true"></span>
+      <p class="t-label eyebrow">Primer ingreso</p>
+      <h1 class="t-title login__title">Crea tu clave personal</h1>
+      <p class="muted login__text">Entraste con una clave temporal. Para proteger el panel, reemplázala por una clave que solo tú conozcas.</p>
+      <form class="form" id="changeForm" novalidate>
+        <input type="text" id="changeUser" autocomplete="username" hidden>
+        <label class="field" id="changeCurField">
+          <span class="field__label">Clave temporal</span>
+          <input class="input" id="changeCur" type="password" autocomplete="current-password" placeholder="La clave con que entraste" maxlength="200">
+        </label>
+        <label class="field">
+          <span class="field__label">Clave nueva</span>
+          <input class="input" id="changeNew" type="password" autocomplete="new-password" placeholder="Al menos 12 caracteres" maxlength="72">
+        </label>
+        <div id="changeRules"></div>
+        <label class="field">
+          <span class="field__label">Repite la clave nueva</span>
+          <input class="input" id="changeNew2" type="password" autocomplete="new-password" placeholder="Repítela" maxlength="72">
+        </label>
+        <p class="msg" id="changeMsg" role="alert"></p>
+        <button class="btn btn--primary btn--lg btn--block" id="changeBtn" type="submit">Guardar y entrar al panel</button>
+        <button class="linkbtn" id="changeOut" type="button">Salir</button>
+      </form>
+    </div>
+    <footer class="foot" style="margin-top:28px">
+      <p class="sig">Desarrollado por <span class="analize">analize</span></p>
+    </footer>
+  </section>
+
+  <!-- ============ VERIFICACIÓN EN DOS PASOS ============ -->
+  <section class="login" id="tfa" hidden>
+    <div class="card login__card">
+      <span class="login__lock" data-icon="lock" aria-hidden="true"></span>
+      <p class="t-label eyebrow">Verificación en dos pasos</p>
+      <h1 class="t-title login__title">Revisa tu correo</h1>
+      <p class="muted login__text" id="tfaText">Te enviamos un código de 6 números.</p>
+      <form class="form" id="tfaForm" novalidate>
+        <label class="field">
+          <span class="field__label">Código</span>
+          <input class="input input--code" id="tfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="000000">
+          <span class="field__hint">Si no te llega, usa uno de tus códigos de respaldo (XXXX-XXXX).</span>
+        </label>
+        <p class="msg" id="tfaMsg" role="alert"></p>
+        <button class="btn btn--primary btn--lg btn--block" id="tfaBtn" type="submit">Entrar al panel</button>
+        <div class="form__actions" style="justify-content:center">
+          <button class="linkbtn" id="tfaResend" type="button">Reenviar código</button>
+          <button class="linkbtn" id="tfaBack" type="button">Volver</button>
+        </div>
+      </form>
+    </div>
+    <footer class="foot" style="margin-top:28px">
+      <p class="sig">Desarrollado por <span class="analize">analize</span></p>
+    </footer>
+  </section>
+
+  <!-- ============ PANEL ============ -->
+  <div class="admin" id="app" hidden>
+    <header class="topbar">
+      <a class="topbar__dash" href="admin.html#/resumen">Dashboard</a>
+      <div class="topbar__actions">
+        <a class="btn btn--ghost btn--sm" href="./" target="_blank" rel="noopener" id="siteLink" aria-label="Ver sitio"><span class="ico" data-icon="external"></span><span class="btn__label">Ver sitio</span></a>
+        <a class="btn btn--ghost btn--sm" href="cuenta.html" id="myCals" aria-label="Mis calendarios"><span class="ico" data-icon="calendar"></span><span class="btn__label">Mis calendarios</span></a>
+        <button class="btn btn--line btn--sm" type="button" id="logout" aria-label="Salir"><span class="ico" data-icon="logout"></span><span class="btn__label">Salir</span></button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <nav class="side" aria-label="Secciones">
+        <a class="navi" href="#/resumen" data-view="resumen"><span class="navi__i" data-icon="chart"></span>Resumen</a>
+        <a class="navi" href="#/calendarios" data-view="calendarios"><span class="navi__i" data-icon="calendar"></span>Calendarios</a>
+        <a class="navi" href="#/pagos" data-view="pagos"><span class="navi__i" data-icon="card"></span>Pagos<span class="navi__badge" id="badgePay" hidden></span></a>
+        <a class="navi" href="#/clientes" data-view="clientes"><span class="navi__i" data-icon="users"></span>Clientes</a>
+        <a class="navi" href="#/visitas" data-view="visitas"><span class="navi__i" data-icon="eye"></span>Visitas</a>
+        <a class="navi" href="#/recuperar" data-view="recuperar"><span class="navi__i" data-icon="whatsapp"></span>Por recuperar<span class="navi__badge" id="badgeRecover" hidden></span></a>
+        <a class="navi" href="#/precios" data-view="precios"><span class="navi__i" data-icon="gift"></span>Precios<span class="navi__badge navi__badge--text" id="badgeFree" hidden>Gratis</span></a>
+        <a class="navi" href="#/codigos" data-view="codigos"><span class="navi__i" data-icon="tag"></span>Códigos</a>
+        <a class="navi" href="#/referidos" data-view="referidos"><span class="navi__i" data-icon="share"></span>Referidos</a>
+        <a class="navi" href="#/ajustes" data-view="ajustes"><span class="navi__i" data-icon="settings"></span>Ajustes</a>
+        <a class="navi navi--sub" href="marca.php" target="_blank" rel="noopener"><span class="navi__i" data-icon="spark"></span>Manual de marca</a>
+      </nav>
+      <main class="main" id="main">
+        <div class="loading"><div class="spinner" aria-label="Cargando"></div></div>
+      </main>
+    </div>
+
+    <footer class="foot">
+      <a href="marca.php">Manual de marca</a>
+      <p class="sig">Desarrollado por <span class="analize">analize</span></p>
+    </footer>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <script src="js/decor.js?v=202612092326"></script>
+  <script src="js/panel.js?v=202612092326"></script>
+  <script src="js/admin.js?v=202612092326"></script>
+</body>
+</html>
